@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benni Alencar | AI Systems Architect &amp; Cinema Pipeline Portfolio</title>
+  <meta name="description" content="Authority portfolio of Benni Alencar: Sovereign AI infrastructure, 30B-35B local MoE inference, Claude Code governance, and local 4K/120fps AI video pipelines." />
+  <link rel="canonical" href="https://benni-os.net/portfolio/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --surface: #11151d;
+      --surface-elevated: #171c26;
+      --border: rgba(232, 225, 213, 0.12);
+      --ivory: #f2ede4;
+      --muted: #9ca3af;
+      --cobalt: #3b82f6;
+      --cobalt-strong: #1d4ed8;
+      --gold: #c9a45c;
+      --green: #10b981;
+      --font-serif: "DM Serif Display", Georgia, serif;
+      --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1140px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 12, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ivory);
+    }
+    .brand span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ivory); }
+
+    .hero {
+      padding: 76px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.08;
+      max-width: 18ch;
+      margin-bottom: 22px;
+      color: var(--ivory);
+    }
+    .hero-lead {
+      font-size: 18px;
+      color: #cbd5e1;
+      max-width: 66ch;
+      margin-bottom: 30px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--cobalt-strong);
+      color: #ffffff;
+      border: 1px solid var(--cobalt);
+    }
+    .btn-primary:hover { background: var(--cobalt); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ivory);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--gold); }
+
+    .ledger-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .ledger-cell {
+      background: var(--surface);
+      padding: 18px 20px;
+    }
+    .ledger-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 4px;
+    }
+    .ledger-lbl {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      margin-bottom: 36px;
+      max-width: 68ch;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .media-card video {
+      width: 100%;
+      display: block;
+      background: #000000;
+      max-height: 520px;
+      object-fit: cover;
+    }
+    .media-body {
+      padding: 18px 20px;
+    }
+    .media-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .media-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .media-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .sys-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .sys-thumb {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+    .sys-body {
+      padding: 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .sys-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .sys-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .sys-desc {
+      font-size: 14.5px;
+      color: #cbd5e1;
+    }
+    .sys-link {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--cobalt);
+    }
+    .sys-link:hover { text-decoration: underline; }
+
+    .suite-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 14.5px;
+    }
+    .suite-table th, .suite-table td {
+      text-align: left;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .suite-table th {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-elevated);
+    }
+    .suite-table tr:last-child td { border-bottom: none; }
+    .repo-name {
+      font-family: var(--font-mono);
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .srv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .srv-price {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .srv-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .srv-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 46px 0 64px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .footer-links a:hover { color: var(--ivory); }
+
+    @media (max-width: 920px) {
+      .ledger-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .video-grid, .systems-grid, .services-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="/">BENNI<span>·</span>OS</a>
+      <div class="nav-links">
+        <a href="#cinema">AI Cinema &amp; Reels</a>
+        <a href="#systems">Flagship Systems</a>
+        <a href="#opensource">Claude Code Suite</a>
+        <a href="#services">Work With Me</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">Benni Alencar · Principal AI Systems Architect &amp; Video Pipeline Engineer</div>
+      <h1>Sovereign AI Systems, Local MoE Inference &amp; Cinema Pipelines.</h1>
+      <p class="hero-lead">
+        I build deterministic infrastructure for autonomous coding agents, 30B to 35B local Mixture-of-Experts inference on 8 GB GPUs, and multi-shot AI video studios engineered for character continuity and broadcast mastering.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#cinema">Watch Production Reels</a>
+        <a class="btn btn-secondary" href="mailto:bennialencar@gmail.com">Contact: bennialencar@gmail.com</a>
+        <a class="btn btn-secondary" href="https://github.com/BenniAlencar" target="_blank" rel="noopener">GitHub Portfolio</a>
+      </div>
+
+      <div class="ledger-strip">
+        <div class="ledger-cell">
+          <div class="ledger-val">1,170+</div>
+          <div class="ledger-lbl">Verified automated tests across core engines</div>
+        </div>
+        <div class="ledger-cell">
+          <div class="ledger-val">0.0046 ms</div>
+          <div class="ledger-lbl">PreToolUse policy evaluation latency (P50)</div>
+        </div>
+        <div class="ledger-cell">
+          <div class="ledger-val">5.46 GB</div>
+          <div class="ledger-lbl">Peak VRAM for local 4K 10-bit Rec.709 video</div>
+        </div>
+        <div class="ledger-cell">
+          <div class="ledger-val">47+ Articles</div>
+          <div class="ledger-lbl">Engineering deep-dives published on DEV.to</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cinema">
+      <div class="section-head">
+        <h2>AI Cinema &amp; Motion Engineering Reels</h2>
+        <p class="section-sub">
+          Full multi-shot sequences generated and mastered through H3-Apex Studio (ComfyUI custom node graphs, Continuity Bible locks, 4K Rec.709 streaming) and YTMOS (code-driven 60fps NVENC documentary pipelines).
+        </p>
+      </div>
+
+      <div class="video-grid">
+        <article class="media-card">
+          <video controls playsinline preload="metadata">
+            <source src="/portfolio/media/amazon_griffin_60s.mp4" type="video/mp4" />
+          </video>
+          <div class="media-body">
+            <div class="media-tag">H3-Apex Studio · 60s Widescreen (2.31:1)</div>
+            <div class="media-title">Amazon &amp; Griffin — Multi-Shot Continuity</div>
+            <p class="media-desc">
+              60-second continuous narrative sequence built with tail-frame extend chaining, Omni-Ref character/environment locks, and local 4K Rec.709 mastering on consumer hardware.
+            </p>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <video controls playsinline preload="metadata">
+            <source src="/portfolio/media/vertical_cyberpunk_45s.mp4" type="video/mp4" />
+          </video>
+          <div class="media-body">
+            <div class="media-tag">H3-Apex Studio · 46.5s Vertical (9:16)</div>
+            <div class="media-title">Cyberpunk Multi-Scene Consistency</div>
+            <p class="media-desc">
+              Same original protagonist tracked across rain, rooftop skyline, alley close-ups, and drone pursuit without identity drift.
+            </p>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <video controls playsinline preload="metadata">
+            <source src="/portfolio/media/ytmos_osint_showcase.mp4" type="video/mp4" />
+          </video>
+          <div class="media-body">
+            <div class="media-tag">YTMOS Engine · 60fps OSINT &amp; Cinema</div>
+            <div class="media-title">Code-Driven Documentary Pipeline</div>
+            <p class="media-desc">
+              Autonomous documentary production combining GeoJSON tactical maps, 3TR kinetic motion, Whisper word-level sync (-42 ms), and -14 LUFS procedural Foley.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="systems">
+      <div class="section-head">
+        <h2>Flagship Systems &amp; Architecture</h2>
+        <p class="section-sub">
+          Production-grade execution runtimes, local inference kernels, and sovereign control planes.
+        </p>
+      </div>
+
+      <div class="systems-grid">
+        <article class="sys-card">
+          <img class="sys-thumb" src="/hero-10-benjamin.png" alt="Project Benjamin Architecture" />
+          <div class="sys-body">
+            <div>
+              <div class="sys-meta">651 / 651 TESTS PASSING · FASTMCP 1.30.0 · HMAC-SHA256</div>
+              <div class="sys-title">Project Benjamin</div>
+              <p class="sys-desc">
+                Zero-token I/O offloading and sovereign mechanical execution mesh connecting Benni Brain, Nemesis, Genesis, and Adam with CloudEvents v9.3, Stripe, and Redis.
+              </p>
+            </div>
+            <a class="sys-link" href="https://github.com/Benni-OS" target="_blank" rel="noopener">View under Benni-OS</a>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <img class="sys-thumb" src="/hero-07-inference.png" alt="Benni Inference Engine" />
+          <div class="sys-body">
+            <div>
+              <div class="sys-meta">166 / 166 TESTS PASSING · 30B-35B MOE ON 8-16 GB GPU</div>
+              <div class="sys-title">Benni Inference Engine (BIE)</div>
+              <p class="sys-desc">
+                High-throughput local Mixture-of-Experts inference server supporting 32K+ context windows with zero PCIe RAM spill and full OpenAI API drop-in compatibility.
+              </p>
+            </div>
+            <a class="sys-link" href="https://github.com/Benni-OS/benni-inference-engine" target="_blank" rel="noopener">github.com/Benni-OS/benni-inference-engine</a>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <img class="sys-thumb" src="/hero-05-genesis.png" alt="Project Adam Runtime" />
+          <div class="sys-body">
+            <div>
+              <div class="sys-meta">83 / 83 TESTS PASSING · FASTAPI + SQLITE + OLLAMA</div>
+              <div class="sys-title">Project Adam</div>
+              <p class="sys-desc">
+                Local-first autonomous agency runtime unifying revenue workflows, content pipelines, browser automation, and deterministic approval gates without cloud lock-in.
+              </p>
+            </div>
+            <a class="sys-link" href="https://github.com/Benni-OS" target="_blank" rel="noopener">View under Benni-OS</a>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <img class="sys-thumb" src="/hero-01-arrival.png" alt="Benni Master OS v10" />
+          <div class="sys-body">
+            <div>
+              <div class="sys-meta">38 CANONICAL SKILLS · 8 DOMAIN PACKS · POD-9 TIER-0</div>
+              <div class="sys-title">Benni Master OS v10</div>
+              <p class="sys-desc">
+                Deterministic engineering kernel enforcing Reality Lock verification, zero-context blind spec reviews, and 9-layer cybersecurity probes (SG-0 through SG-C).
+              </p>
+            </div>
+            <a class="sys-link" href="https://github.com/Benni-OS/Benni-Master-OS" target="_blank" rel="noopener">github.com/Benni-OS/Benni-Master-OS</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="opensource">
+      <div class="section-head">
+        <h2>Open-Source Claude Code &amp; MCP Suite</h2>
+        <p class="section-sub">
+          Zero-dependency Python tooling published under Benni-OS to harden, parallelize, evaluate, and compress autonomous coding agent workflows.
+        </p>
+      </div>
+
+      <table class="suite-table">
+        <thead>
+          <tr>
+            <th>Repository</th>
+            <th>Role</th>
+            <th>Verified Benchmark</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a class="repo-name" href="https://github.com/Benni-OS/claude-code-sovereign" target="_blank" rel="noopener">claude-code-sovereign</a></td>
+            <td>Zero-Trust PreToolUse firewall &amp; PostToolUse quarantine</td>
+            <td>0.0046 ms P50 scan · 27/27 tests</td>
+          </tr>
+          <tr>
+            <td><a class="repo-name" href="https://github.com/Benni-OS/claude-code-swarm" target="_blank" rel="noopener">claude-code-swarm</a></td>
+            <td>Parallel worker file-ownership lock arbiter</td>
+            <td>Zero merge conflicts · 30/30 tests</td>
+          </tr>
+          <tr>
+            <td><a class="repo-name" href="https://github.com/Benni-OS/claude-code-eval" target="_blank" rel="noopener">claude-code-eval</a></td>
+            <td>CI/CD policy drift &amp; prompt-injection red-team harness</td>
+            <td>Deterministic AST &amp; fuzzer · 25/25 tests</td>
+          </tr>
+          <tr>
+            <td><a class="repo-name" href="https://github.com/Benni-OS/claude-code-router" target="_blank" rel="noopener">claude-code-router</a></td>
+            <td>80/20 hybrid local-cloud FinOps model proxy</td>
+            <td>/v1/messages prefix cache · 33/33 tests</td>
+          </tr>
+          <tr>
+            <td><a class="repo-name" href="https://github.com/Benni-OS/claude-code-memory" target="_blank" rel="noopener">claude-code-memory</a></td>
+            <td>Bitemporal SQLite WAL graph &amp; AST context compactor</td>
+            <td>83.19% token reduction · 30/30 tests</td>
+          </tr>
+          <tr>
+            <td><a class="repo-name" href="https://github.com/BenniAlencar/agent-browser-mesh" target="_blank" rel="noopener">agent-browser-mesh</a></td>
+            <td>DOM-delta autonomous browser engine &amp; MCP server</td>
+            <td>Sub-0.4 ms injection shield · 18/18 tests</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="services">
+      <div class="section-head">
+        <h2>Collaborations &amp; Consulting</h2>
+        <p class="section-sub">
+          Available for async B2B engineering contracts, sponsored technical integrations, and AI agent security audits.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="srv-card">
+          <div class="srv-price">$149 Flat · 48h Turnaround</div>
+          <div class="srv-title">Claude Code &amp; MCP Security Audit</div>
+          <p class="srv-desc">
+            Full review of your CLAUDE.md, PreToolUse hook boundaries, and MCP tool permissions, plus custom policy rules and CI red-team test cases.
+          </p>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-price">Custom B2B / Sponsorship</div>
+          <div class="srv-title">Technical Deep-Dives &amp; Integrations</div>
+          <p class="srv-desc">
+            Production engineering articles (DEV.to &amp; benni-os.net) paired with working open-source SDK or proxy integrations for developer tool teams.
+          </p>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-price">Remote B2B Contract</div>
+          <div class="srv-title">AI Video &amp; ComfyUI Pipeline Engineering</div>
+          <p class="srv-desc">
+            Custom node-based ComfyUI workflows, character continuity systems, batch generation, and automated post-production pipelines.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Benni Alencar · Brazil (GMT-3, Remote Global) · bennialencar@gmail.com</div>
+      <div class="footer-links">
+        <a href="https://benni-os.net">benni-os.net</a>
+        <a href="https://github.com/BenniAlencar" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Benni-OS" target="_blank" rel="noopener">Benni-OS</a>
+        <a href="https://dev.to/bennialencar" target="_blank" rel="noopener">DEV.to</a>
+        <a href="https://www.linkedin.com/in/benni-alencar/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
