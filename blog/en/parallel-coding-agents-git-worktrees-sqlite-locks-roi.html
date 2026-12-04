@@ -13,14 +13,14 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6415277800729792" crossorigin="anonymous"></script>
 
   <title>Why Parallel Coding Agents Corrupt Git Worktrees (And How Deterministic File Leases Eliminate Merge Chaos) | Benni OS</title>
-  <meta name="description" content="Running 4 parallel Claude Code workers without file-ownership leases wastes hours on broken merges. See how claude-code-swarm + Sovereign Pro Pack enforce zero-conflict execution." />
+  <meta name="description" content="Deep architectural breakdown of hierarchical POSIX path leases, SQLite3 WAL lock arbiters, TTL crash recovery, and merge-gate verification in Benni-OS/claude-code-swarm." />
   <link rel="canonical" href="https://benni-os.net/blog/en/parallel-coding-agents-git-worktrees-sqlite-locks-roi.html" />
   <link rel="alternate" hreflang="en" href="https://benni-os.net/blog/en/claude-code-sovereign-hooks-firewall-finops-time-travel.html" />
   <link rel="alternate" hreflang="pt-BR" href="https://benni-os.net/blog/claude-code-sovereign-hooks-firewall-finops-time-travel.html" />
   <link rel="alternate" hreflang="x-default" href="https://benni-os.net/blog/en/claude-code-sovereign-hooks-firewall-finops-time-travel.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Why Parallel Coding Agents Corrupt Git Worktrees (And How Deterministic File Leases Eliminate Merge Chaos)" />
-  <meta property="og:description" content="Running 4 parallel Claude Code workers without file-ownership leases wastes hours on broken merges. See how claude-code-swarm + Sovereign Pro Pack enforce zero-conflict execution." />
+  <meta property="og:description" content="Deep architectural breakdown of hierarchical POSIX path leases, SQLite3 WAL lock arbiters, TTL crash recovery, and merge-gate verification in Benni-OS/claude-code-swarm." />
   <meta property="og:image" content="https://benni-os.net/blog/assets/flow_hero_control-plane.jpg" />
   <meta property="og:url" content="https://benni-os.net/blog/en/parallel-coding-agents-git-worktrees-sqlite-locks-roi.html" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -585,19 +585,19 @@
     <nav class="breadcrumb-nav">
       <a href="/blog/index.html">Magazine</a>
       <span>/</span>
-      <span class="breadcrumb-current">PARALLEL SWARMS &amp; ROI</span>
+      <span class="breadcrumb-current">PARALLEL SWARMS &amp; SYSTEMS</span>
     </nav>
 
     <header class="article-header">
       <div class="article-meta-badges">
         <span class="category-badge-pill">
           <span class="badge-dot"></span>
-          PARALLEL SWARMS &amp; ROI</span>
-        <span class="article-meta-text">10 min read • Dec 3, 2026</span>
+          PARALLEL SWARMS &amp; SYSTEMS</span>
+        <span class="article-meta-text">14 min read • Dec 3, 2026</span>
       </div>
 
       <h1 class="article-main-title">Why Parallel Coding Agents Corrupt Git Worktrees (And How Deterministic File Leases Eliminate Merge Chaos)</h1>
-      <p class="article-lead-paragraph">Spawning multiple coding agents in parallel sounds fast until two workers refactor the same shared module simultaneously. Here is how deterministic file-ownership leases turn parallel agent runs into clean, mergeable PRs.</p>
+      <p class="article-lead-paragraph">Git worktrees isolate filesystem checkouts, not semantic ownership. Without a deterministic lease arbiter at PreToolUse, four parallel agents will happily refactor incompatible halves of the same module and burn double the tokens resolving self-inflicted merge conflicts.</p>
 
       <div class="article-author-share-bar">
         <div class="author-info-box">
@@ -623,20 +623,108 @@
     </figure>
 
     <article class="article-prose">
-<h2>The Hidden Cost of Uncoordinated Agent Swarms</h2>
-      <p>Git worktrees isolate working directories, not semantic file ownership. If Worker A modifies an interface signature while Worker B builds against the old contract, you end up paying twice: once in parallel API tokens and again in manual conflict resolution.</p>
-      <p><strong><a href="https://github.com/Benni-OS/claude-code-swarm" target="_blank" rel="noopener">Benni-OS/claude-code-swarm</a></strong> enforces SQLite WAL file-ownership leases at <code>PreToolUse</code> before any worker acquires write access.</p>
+<h2>The Worktree Illusion: Disk Isolation Is Not Semantic Isolation</h2>
+      <p>Every team scaling autonomous coding agents hits the same wall in week two. You spin up four parallel Claude Code instances using <code>git worktree add</code> so each worker has its own directory and branch. On paper, nothing can collide.</p>
+      <p>In practice, Worker A edits <code>src/core/auth.py</code> to change a token dataclass while Worker B modifies <code>src/core/</code> tests or callers assuming the old signature. Both workers pass their local checks in isolation. When you merge, Git either throws a conflict on shared files or worse: merges cleanly at the line level while silently breaking runtime contracts.</p>
+      <p>You just paid 4x inference tokens to generate broken integration work.</p>
 
-      <h2>Combining Isolation With Security &amp; FinOps Gates</h2>
-      <ol>
-        <li><strong>File-Ownership Leases:</strong> Only the lease holder can write to a target file path; competing workers receive deterministic backoff instead of corrupting state.</li>
-        <li><strong>Budget &amp; Loop Guardrails:</strong> Pair with <a href="https://github.com/Benni-OS/claude-code-finops" target="_blank" rel="noopener">claude-code-finops</a> so no parallel worker spirals past your session USD cap.</li>
-        <li><strong>Enterprise PreToolUse Rules:</strong> Drop in the <a href="https://bennie6.gumroad.com/l/monxqo" target="_blank" rel="noopener">Sovereign Policy &amp; Red-Team Pro Pack ($49)</a> to block credential reads and destructive infra commands across every spawned worker.</li>
-      </ol>
-
-      <div class="callout-box">
-        <strong>Ready for Production Teams:</strong> Grab the <a href="https://bennie6.gumroad.com/l/monxqo" target="_blank" rel="noopener">Sovereign Pro Pack ($49)</a> or book a 48h team architecture &amp; security audit ($149) via <a href="mailto:bennialencar@benni-os.net">bennialencar@benni-os.net</a>.
+      <div class="mermaid">
+flowchart LR
+    W1[Worker A Worktree] -->|PreToolUse: Write src/core/auth.py| LA[SQLite3 WAL Lease Arbiter]
+    W2[Worker B Worktree] -->|PreToolUse: Edit src/core/| LA
+    LA -->|Check paths_overlap + TTL| DB[(swarm.db WAL)]
+    LA -->|Owner Match: Allow| W1
+    LA -->|Conflict: Exit 2 Backoff| W2
+    W1 -->|Stop Hook| MG[Deterministic Merge Gate]
+    MG -->|AST + Test Verify| MAIN[Clean Fast-Forward Merge]
       </div>
+
+      <h2>1. Hierarchical POSIX Path Normalization &amp; Overlap Detection</h2>
+      <p>Naïve file locks compare exact string equality (<code>path_a == path_b</code>). That fails immediately in real repositories: one agent acquires an exclusive lease on <code>src/core/</code> while another attempts to write <code>./src/core/auth.py</code> or an absolute Windows/POSIX path resolving to the same file.</p>
+      <p>In <strong><a href="https://github.com/Benni-OS/claude-code-swarm" target="_blank" rel="noopener">Benni-OS/claude-code-swarm</a></strong>, <code>lease_arbiter.py</code> normalizes every incoming <code>Read</code>, <code>Write</code>, and <code>Edit</code> path against <code>repo_root</code> into canonical POSIX keys and enforces prefix-tree overlap checks:</p>
+
+      <pre><code class="language-python">def normalize_lease_path(raw_path: str, repo_root: Path | None = None) -> str:
+    text = raw_path.strip().replace("\\", "/")
+    if repo_root is not None:
+        try:
+            candidate = Path(raw_path)
+            if candidate.is_absolute():
+                rel = candidate.resolve().relative_to(repo_root.resolve())
+                text = rel.as_posix()
+        except ValueError:
+            pass
+    is_dir_hint = text.endswith("/")
+    cleaned = str(PurePosixPath(text))
+    if cleaned in ("", "."):
+        return "."
+    if cleaned.startswith("./"):
+        cleaned = cleaned[2:]
+    if is_dir_hint and not cleaned.endswith("/"):
+        cleaned += "/"
+    return cleaned
+
+def paths_overlap(path_a: str, path_b: str) -> bool:
+    a = path_a.rstrip("/")
+    b = path_b.rstrip("/")
+    if a == "." or b == ".":
+        return True
+    if a == b:
+        return True
+    return b.startswith(a + "/") or a.startswith(b + "/")</code></pre>
+
+      <h2>2. Exclusive vs. Shared Leases Under SQLite3 WAL</h2>
+      <p>Blocking all concurrent reads kills swarm throughput. Instead, <code>LeaseRecord(path, worker_id, mode, acquired_at, expires_at)</code> distinguishes <code>shared</code> read leases from <code>exclusive</code> write leases inside a single SQLite3 Write-Ahead Logging (WAL) database:</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Requested Operation</th>
+              <th>Existing Active Lease</th>
+              <th>Arbiter Decision</th>
+              <th>Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Read</code> (<code>shared</code>)</td>
+              <td><code>shared</code> by Worker B</td>
+              <td><strong>Allow (exit 0)</strong></td>
+              <td>Concurrent readers never corrupt shared state</td>
+            </tr>
+            <tr>
+              <td><code>Write</code> / <code>Edit</code> (<code>exclusive</code>)</td>
+              <td><code>shared</code> by Worker B</td>
+              <td><strong>Deny (exit 2)</strong></td>
+              <td>Prevents dirty reads while another worker inspects contracts</td>
+            </tr>
+            <tr>
+              <td><code>Write</code> (<code>exclusive</code>)</td>
+              <td><code>exclusive</code> on parent dir</td>
+              <td><strong>Deny (exit 2)</strong></td>
+              <td><code>paths_overlap()</code> catches directory-level contention</td>
+            </tr>
+            <tr>
+              <td>Any expired lease</td>
+              <td><code>now &gt; expires_at</code></td>
+              <td><strong>Evict &amp; Grant</strong></td>
+              <td>Automatic TTL recovery when a worker process crashes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. The Hidden Failure Mode: Deadlock &amp; Crashed Workers</h2>
+      <p>What happens if Worker A acquires an exclusive lock on <code>src/api/routes.py</code> and hits an OOM kill or network timeout before releasing it? Without Time-To-Live (TTL) leases, the entire swarm stalls permanently waiting on a dead PID.</p>
+      <p>Every <code>LeaseRecord</code> carries an explicit <code>expires_at</code> epoch timestamp refreshed via heartbeat on <code>PostToolUse</code>. Before evaluating any lock conflict, the SQLite transaction purges expired rows atomically inside <code>BEGIN IMMEDIATE</code>, guaranteeing lock-free crash recovery without human intervention.</p>
+
+      <h2>4. Production Hardening: Protecting Swarms From Budget &amp; Security Drift</h2>
+      <p>Once 4 parallel workers can edit safely without colliding, two operational risks remain: 4x faster token burn if one worker loops, and 4x larger attack surface if an untrusted repo triggers prompt injection.</p>
+      <ol>
+        <li><strong>Per-Worker Cost Caps:</strong> Pair <code>claude-code-swarm</code> with <a href="https://github.com/Benni-OS/claude-code-finops" target="_blank" rel="noopener">claude-code-finops</a> so each <code>agent_id</code> enforces independent USD ceilings and identical-call loop detection.</li>
+        <li><strong>Zero-Trust PreToolUse Rules:</strong> Drop in our <a href="https://bennie6.gumroad.com/l/monxqo" target="_blank" rel="noopener">Sovereign Policy &amp; Red-Team Pro Pack ($49)</a> across <code>.claude/settings.json</code> to block <code>.env</code> reads, <code>terraform destroy</code>, and pipe-to-shell payloads across every spawned worktree.</li>
+        <li><strong>Hands-On Team Hardening:</strong> Running multi-agent pipelines in production? Book a 48h Architecture &amp; Security Audit ($149) at <a href="mailto:bennialencar@benni-os.net">bennialencar@benni-os.net</a> or test live invariants in the <a href="https://benni-master-os.bennialencar.workers.dev/" target="_blank" rel="noopener">Benni Master OS v10 Sandbox</a>.</li>
+      </ol>
 
       <div class="article-cta-box">
         <h3 class="article-cta-title">Launch the Benni Master OS v10 Sandbox</h3>
@@ -649,12 +737,16 @@
       <section class="article-faq-section">
         <h2 class="faq-main-heading">Frequently Asked Questions</h2>
         <div class="faq-item-card">
-          <div class="faq-item-q">How do file-ownership leases complement git worktrees?</div>
-          <div class="faq-item-a">Worktrees isolate disk checkouts, while SQLite WAL leases coordinate who is permitted to modify shared interfaces across parallel runs before merge time.</div>
+          <div class="faq-item-q">Why use SQLite3 WAL instead of OS advisory file locks (flock)?</div>
+          <div class="faq-item-a">OS advisory locks are bound to local file descriptors and do not propagate cleanly across isolated git worktrees, hierarchical directory prefixes, or TTL crash recovery.</div>
         </div>
         <div class="faq-item-card">
-          <div class="faq-item-q">Can we apply the Sovereign Pro Pack across all parallel swarm workers?</div>
-          <div class="faq-item-a">Yes. Because hooks bind to .claude/settings.json, every spawned worker inherits the exact same PreToolUse security and FinOps boundaries.</div>
+          <div class="faq-item-q">What happens when a worker receives exit code 2 on a lease conflict?</div>
+          <div class="faq-item-a">Claude Code intercepts exit code 2 on PreToolUse, surfaces the current lease holder and TTL to the worker, and forces it to work on non-overlapping files or wait instead of corrupting state.</div>
+        </div>
+        <div class="faq-item-card">
+          <div class="faq-item-q">Can we deploy this across CI/CD and local teams together?</div>
+          <div class="faq-item-a">Yes. Both claude-code-swarm and claude-code-finops run on pure Python 3.10+ stdlib with zero external services.</div>
         </div>
       </section>
 </article>
