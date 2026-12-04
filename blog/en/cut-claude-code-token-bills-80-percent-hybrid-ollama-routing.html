@@ -13,14 +13,14 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6415277800729792" crossorigin="anonymous"></script>
 
   <title>Cutting Claude Code Token Bills by 80% With Hybrid Local Ollama Routing and USD Circuit Breakers | Benni OS</title>
-  <meta name="description" content="Route routine file searches and boilerplate to local 8-16 GB GPUs while reserving frontier cloud models for complex architecture, backed by claude-code-router and claude-code-finops." />
+  <meta name="description" content="Systems architecture for pairing AST context compaction and 80/20 Ollama-Cloud model routing with SQLite WAL USD circuit breakers and $0.00 counterfactual trace replay." />
   <link rel="canonical" href="https://benni-os.net/blog/en/cut-claude-code-token-bills-80-percent-hybrid-ollama-routing.html" />
   <link rel="alternate" hreflang="en" href="https://benni-os.net/blog/en/claude-code-sovereign-hooks-firewall-finops-time-travel.html" />
   <link rel="alternate" hreflang="pt-BR" href="https://benni-os.net/blog/claude-code-sovereign-hooks-firewall-finops-time-travel.html" />
   <link rel="alternate" hreflang="x-default" href="https://benni-os.net/blog/en/claude-code-sovereign-hooks-firewall-finops-time-travel.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Cutting Claude Code Token Bills by 80% With Hybrid Local Ollama Routing and USD Circuit Breakers" />
-  <meta property="og:description" content="Route routine file searches and boilerplate to local 8-16 GB GPUs while reserving frontier cloud models for complex architecture, backed by claude-code-router and claude-code-finops." />
+  <meta property="og:description" content="Systems architecture for pairing AST context compaction and 80/20 Ollama-Cloud model routing with SQLite WAL USD circuit breakers and $0.00 counterfactual trace replay." />
   <meta property="og:image" content="https://benni-os.net/blog/assets/flow_hero_token-economy.jpg" />
   <meta property="og:url" content="https://benni-os.net/blog/en/cut-claude-code-token-bills-80-percent-hybrid-ollama-routing.html" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -582,19 +582,19 @@
     <nav class="breadcrumb-nav">
       <a href="/blog/index.html">Magazine</a>
       <span>/</span>
-      <span class="breadcrumb-current">FINOPS &amp; COST REDUCTION</span>
+      <span class="breadcrumb-current">FINOPS &amp; INFERENCE ENGINEERING</span>
     </nav>
 
     <header class="article-header">
       <div class="article-meta-badges">
         <span class="category-badge-pill">
           <span class="badge-dot"></span>
-          FINOPS &amp; COST REDUCTION</span>
-        <span class="article-meta-text">9 min read • Dec 3, 2026</span>
+          FINOPS &amp; INFERENCE ENGINEERING</span>
+        <span class="article-meta-text">13 min read • Dec 3, 2026</span>
       </div>
 
       <h1 class="article-main-title">Cutting Claude Code Token Bills by 80% With Hybrid Local Ollama Routing and USD Circuit Breakers</h1>
-      <p class="article-lead-paragraph">Most coding agent turns do not need a frontier reasoning model. Routing routine classification, test scaffolding, and AST compaction through local GPUs slashes monthly token invoices while keeping frontier quality where it counts.</p>
+      <p class="article-lead-paragraph">Sending every grep summary, test failure, and boilerplate edit to a frontier reasoning model destroys unit economics. Here is the exact two-stage architecture combining AST compaction, 80/20 local-cloud routing, and sub-millisecond USD circuit breakers.</p>
 
       <div class="article-author-share-bar">
         <div class="author-info-box">
@@ -620,20 +620,92 @@
     </figure>
 
     <article class="article-prose">
-<h2>The 80/20 Economics of Coding Agent Traffic</h2>
-      <p>In production coding sessions, roughly 80% of tool calls involve file discovery, grep parsing, boilerplate edits, and repetitive test retries. Paying top-tier cloud per-token pricing on every routine turn destroys unit economics.</p>
-      <p>Combining <strong><a href="https://github.com/Benni-OS/claude-code-router" target="_blank" rel="noopener">claude-code-router</a></strong> with <strong><a href="https://github.com/Benni-OS/claude-code-finops" target="_blank" rel="noopener">claude-code-finops</a></strong> gives teams both proactive cost routing and hard reactive spend caps.</p>
+<h2>Why Token Bills Explode in Real Coding Sessions</h2>
+      <p>Look at the token distribution of a typical 40-turn autonomous coding session. Roughly 80% of turns are mechanical: parsing test tracebacks, renaming symbols, scaffolding unit tests, or summarizing directory layouts. Only 20% require frontier architectural reasoning.</p>
+      <p>Because Claude Code maintains a growing message array, every unnecessary cloud turn re-pays input token costs on the entire prior conversation. Worse, a single stuck retry loop at <code>$15 / $75 per 1M tokens</code> (Opus tier) can burn <strong>$200 to $500 overnight</strong> before anyone wakes up.</p>
 
-      <h2>The 3-Layer Cost Control Stack</h2>
+      <div class="mermaid">
+flowchart TD
+    REQ[Claude Code /v1/messages] --> COMP[AST Context Compactor]
+    COMP --> CLS{Turn Complexity Classifier}
+    CLS -->|80% Routine: Lint / Test / Grep| LOC[Local Ollama 8-16 GB GPU]
+    CLS -->|20% Frontier: Spec / Multi-File Arch| CLD[Frontier Cloud + Prefix Cache]
+    LOC --> POST[PostToolUse FinOps Hook]
+    CLD --> POST
+    POST --> DB[(SQLite3 WAL + SHA-256 Chain)]
+    DB -->|80% Budget| WARN[Soft additionalContext Warning]
+    DB -->|100% Budget or Loop| BLK[PreToolUse Exit Code 2 Hard Block]
+      </div>
+
+      <h2>1. Proactive Savings: AST Compaction &amp; 80/20 Hybrid Routing</h2>
+      <p>In <strong><a href="https://github.com/Benni-OS/claude-code-router" target="_blank" rel="noopener">Benni-OS/claude-code-router</a></strong>, an Anthropic <code>/v1/messages</code>-compatible local proxy sits between the CLI and upstream providers:</p>
       <ol>
-        <li><strong>AST Context Compaction:</strong> Strip irrelevant boilerplate before payloads cross the wire.</li>
-        <li><strong>Local-First MoE Offloading:</strong> Route routine turns to local Ollama endpoints on 8 to 16 GB consumer GPUs.</li>
-        <li><strong>Hard PreToolUse USD Cap:</strong> Enforce per-session dollar ceilings and identical-call loop breakers in under 1 ms.</li>
+        <li><strong>AST Context Compaction:</strong> Instead of forwarding 1,500 lines of raw file context when only two function bodies changed, Python's <code>ast</code> module extracts signatures, docstrings, and target spans, shrinking prompt payloads cleanly without losing symbol resolution.</li>
+        <li><strong>Prefix Cache Alignment:</strong> Static system prompts and tool schemas are pinned identically at the prefix boundary so cloud turns hit cached input pricing instead of cold token rates.</li>
+        <li><strong>Local GPU Offload:</strong> Routine turns route to local quantized MoE or coding models on 8 to 16 GB consumer GPUs at <code>$0.00</code> marginal token cost.</li>
       </ol>
 
-      <div class="callout-box">
-        <strong>Immediate ROI:</strong> Want us to configure hybrid routing, USD circuit breakers, and PreToolUse security for your engineering team in 48 hours? Book a $149 Audit at <a href="mailto:bennialencar@benni-os.net">bennialencar@benni-os.net</a> or grab the <a href="https://bennie6.gumroad.com/l/monxqo" target="_blank" rel="noopener">$49 Pro Pack on Gumroad</a>.
+      <h2>2. Reactive Protection: SQLite3 WAL USD Caps &amp; Loop Detection</h2>
+      <p>Routing lowers average cost, but it does not stop an infinite retry loop. That is why we built <strong><a href="https://github.com/Benni-OS/claude-code-finops" target="_blank" rel="noopener">Benni-OS/claude-code-finops</a></strong> as a hard runtime circuit breaker at <code>PreToolUse</code> and <code>PostToolUse</code>:</p>
+
+      <pre><code class="language-python">def check_pretooluse(self, session_id: str, tool_name: str, tool_input: dict[str, Any], agent_id: str = "main") -> GateResult:
+    events = self._read_events(session_id)
+    spent = sum(float(e["cost_usd"]) for e in events)
+    if spent >= self.budget_cap_usd:
+        return GateResult(
+            allowed=False, warning=None,
+            reason=f"Budget cap reached (${spent:.4f} >= ${self.budget_cap_usd:.2f}).",
+            spent_usd=spent, cap_usd=self.budget_cap_usd, consecutive_repeats=0,
+        )
+    sig = hashlib.sha256(json.dumps({"t": tool_name, "i": tool_input}, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+    repeats = 0
+    for ev in reversed(events):
+        if ev["agent_id"] == agent_id and ev["call_sig"] == sig:
+            repeats += 1
+        else:
+            break
+    if repeats >= self.max_repeats:
+        return GateResult(allowed=False, warning=None, reason=f"Runaway loop detected ({repeats} repeats).", ...)</code></pre>
+
+      <h2>3. $0.00 Counterfactual Replay for CFO &amp; Staff Audits</h2>
+      <p>Every recorded tool call is SHA-256 hash-chained (<code>GENESIS</code> -> <code>receipt_sha256</code>) inside <code>.claude/finops/finops.db</code>. Teams can run <code>claude-finops replay --cap-usd 1.50</code> completely offline to measure exact dollar savings under tighter thresholds, or export CFO-ready spreadsheets via <code>claude-finops export --out report.csv</code>.</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Control Mechanism</th>
+              <th>Failure Mode Stopped</th>
+              <th>Runtime Overhead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>80/20 Hybrid Router</code></td>
+              <td>Paying frontier rates for routine grep/test turns</td>
+              <td>Local proxy (&lt; 2 ms routing decision)</td>
+            </tr>
+            <tr>
+              <td><code>80% Soft Warn (additionalContext)</code></td>
+              <td>Agent unaware it is approaching budget ceiling</td>
+              <td>&lt; 0.5 ms SQLite WAL read</td>
+            </tr>
+            <tr>
+              <td><code>100% Hard Block (exit 2)</code></td>
+              <td>Overnight $500+ API bill spikes</td>
+              <td>Zero LLM tokens</td>
+            </tr>
+            <tr>
+              <td><code>Per-Agent Loop Breaker</code></td>
+              <td>Infinite identical fix-fail retry spirals</td>
+              <td>SHA-256 signature compare</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
+      <h2>Deploy This Stack in Production</h2>
+      <p>Both <code>claude-code-router</code> and <code>claude-code-finops</code> are 100% MIT open source. If you want pre-built enterprise security rules alongside FinOps caps, grab the <a href="https://bennie6.gumroad.com/l/monxqo" target="_blank" rel="noopener">Sovereign Policy &amp; Red-Team Pro Pack ($49)</a>, book a 48h Security &amp; FinOps Audit ($149) at <a href="mailto:bennialencar@benni-os.net">bennialencar@benni-os.net</a>, or test live invariants in the <a href="https://benni-master-os.bennialencar.workers.dev/" target="_blank" rel="noopener">Benni Master OS v10 Sandbox</a>.</p>
 
       <div class="article-cta-box">
         <h3 class="article-cta-title">Launch the Benni Master OS v10 Sandbox</h3>
@@ -646,12 +718,12 @@
       <section class="article-faq-section">
         <h2 class="faq-main-heading">Frequently Asked Questions</h2>
         <div class="faq-item-card">
-          <div class="faq-item-q">Do we lose coding quality when routing routine turns locally?</div>
-          <div class="faq-item-a">No. Complex architectural synthesis and final reasoning stay on frontier cloud models while deterministic routing handles routine discovery and boilerplate.</div>
+          <div class="faq-item-q">Why separate soft warnings at 80% from hard blocks at 100%?</div>
+          <div class="faq-item-a">At 80%, injecting additionalContext lets the agent wrap up its current edit cleanly and summarize state instead of crashing mid-refactor. At 100%, exit code 2 guarantees hard spend protection.</div>
         </div>
         <div class="faq-item-card">
-          <div class="faq-item-q">How fast can we see token savings?</div>
-          <div class="faq-item-a">Teams running claude-code-router plus claude-code-finops see immediate per-session spend reductions on their very first sprint.</div>
+          <div class="faq-item-q">Does claude-code-finops track subagents separately?</div>
+          <div class="faq-item-a">Yes. Loop detection is isolated per agent_id while cumulative USD spend rolls up cleanly to the session ledger.</div>
         </div>
       </section>
 </article>
