@@ -15,7 +15,7 @@ FOOTER = (
     "### Production Packs, B2B Pilots & Open-Source Research Lab\n\n"
     "All core tooling in the Benni-OS suite remains 100% open source (MIT). "
     "To fund ongoing GPU benchmarks and keep these tools free for the community:\n\n"
-    "1. **Live Reality Lock Sandbox (Free):** Test deterministic verification invariants across 8 engineering packs at [benni-master-os.bennialencar.workers.dev](https://benni-master-os.bennialencar.workers.dev/).\n"
+    "1. **Live Reality Lock Sandbox (Free):** Test deterministic verification invariants across 8 engineering packs at [kernel.benni-os.net](https://kernel.benni-os.net/).\n"
     "2. **Sovereign Policy & Red-Team Pro Pack ($49):** Drop-in PreToolUse guardrails & OWASP LLM probes at [bennie6.gumroad.com/l/monxqo](https://bennie6.gumroad.com/l/monxqo).\n"
     "3. **48h Security & FinOps Audit / B2B Pilots:** Book via `bennialencar@benni-os.net` ([Portfolio & Services](https://benni-os.net/portfolio/#services)).\n"
     "4. **Sponsor the Open-Source Research Lab:** Support reproducible benchmarks and new MIT releases via PayPal (`alencaroyale@gmail.com`) or star on [GitHub Benni-OS](https://github.com/Benni-OS).\n"

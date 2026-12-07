@@ -14,7 +14,7 @@ import sync_new_articles_to_devto as syndicator  # noqa: E402
 BLOG_EN_DIR = Path(r"C:\Users\T-GAMER\Documents\Projects\benni-os.github.io\blog\en")
 GUMROAD_URL = "https://bennie6.gumroad.com/l/monxqo"
 FINOPS_REPO_URL = "https://github.com/Benni-OS/claude-code-finops"
-SANDBOX_URL = "https://benni-master-os.bennialencar.workers.dev/"
+SANDBOX_URL = "https://kernel.benni-os.net/"
 PORTFOLIO_URL = "https://benni-os.net/portfolio/"
 
 WAVE2_ARTICLES = [
@@ -148,7 +148,7 @@ python -m unittest discover -s tests -p "test_*.py" -v</code></pre>
 """,
         "faqs": [
             ("What is included in the $149 48-hour Security & FinOps Audit?", "A complete review of your CLAUDE.md, PreToolUse/PostToolUse hook boundaries, MCP tool permissions, custom policy rules, and CI red-team test cases delivered within 48 hours."),
-            ("Where can we test Benni Master OS v10 before scheduling a B2B call?", "Open the live interactive Sandbox at https://benni-master-os.bennialencar.workers.dev/ to inject defects and inspect real SHA-256 receipts."),
+            ("Where can we test Benni Master OS v10 before scheduling a B2B call?", "Open the live interactive Sandbox at https://kernel.benni-os.net/ to inject defects and inspect real SHA-256 receipts."),
         ],
     },
 ]

@@ -225,7 +225,7 @@ def extract_article_payload(filename: str, tags: list[str]) -> dict:
         "### Production Packs, B2B Pilots & Open-Source Lab Support\n\n"
         "All core tooling in the Benni-OS Claude Code suite remains 100% open source (MIT). "
         "To fund ongoing GPU benchmarks and keep these tools free for the community, we offer:\n\n"
-        "1. **Live Reality Lock Sandbox (Free):** Test deterministic verification invariants across 8 engineering packs at [benni-master-os.bennialencar.workers.dev](https://benni-master-os.bennialencar.workers.dev/).\n"
+        "1. **Live Reality Lock Sandbox (Free):** Test deterministic verification invariants across 8 engineering packs at [kernel.benni-os.net](https://kernel.benni-os.net/).\n"
         "2. **Sovereign Policy & Red-Team Pro Pack ($49):** Drop-in PreToolUse guardrails & OWASP LLM probes at [bennie6.gumroad.com/l/monxqo](https://bennie6.gumroad.com/l/monxqo).\n"
         "3. **Production Hardening & Custom Domain Packs (B2B):** Enterprise policy packs, CI/CD Reality Lock gates, and 30-minute pilot reviews via `bennialencar@benni-os.net` ([Architecture Portfolio & Services](https://benni-os.net/portfolio/#services)).\n"
         "4. **Sponsor the Open-Source Research Lab:** Found this architecture useful in production? Support reproducible benchmarks and new MIT releases via PayPal (`alencaroyale@gmail.com`) or star/follow on [GitHub Benni-OS](https://github.com/Benni-OS) & [BenniAlencar](https://github.com/BenniAlencar).\n"

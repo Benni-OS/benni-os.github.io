@@ -116,7 +116,7 @@ class FirewallVerdict:
       <p>Preventing bad commands is only half the boundary. When an agent runs <code>WebFetch</code> or reads an external dependency README, untrusted text enters the context window. Scanning tool outputs at <code>PostToolUse</code> before they reach the next turn stops indirect prompt injection at the ingestion boundary, sealing the event into the SHA-256 ledger.</p>
 
       <h2>Ready-to-Deploy Rules &amp; Team Audits</h2>
-      <p>The entire <code>claude-code-sovereign</code> kernel is MIT open source. If you want our pre-tuned 16-rule Enterprise <code>PreToolUse</code> pack + 27-probe red-team harness ready to drop into <code>.claude/settings.json</code>, grab the <a href="https://bennie6.gumroad.com/l/monxqo" target="_blank" rel="noopener">Sovereign Policy &amp; Red-Team Pro Pack ($49)</a>, or test deterministic verification invariants live in the <a href="https://benni-master-os.bennialencar.workers.dev/" target="_blank" rel="noopener">Benni Master OS v10 Sandbox</a>.</p>
+      <p>The entire <code>claude-code-sovereign</code> kernel is MIT open source. If you want our pre-tuned 16-rule Enterprise <code>PreToolUse</code> pack + 27-probe red-team harness ready to drop into <code>.claude/settings.json</code>, grab the <a href="https://bennie6.gumroad.com/l/monxqo" target="_blank" rel="noopener">Sovereign Policy &amp; Red-Team Pro Pack ($49)</a>, or test deterministic verification invariants live in the <a href="https://kernel.benni-os.net/" target="_blank" rel="noopener">Benni Master OS v10 Sandbox</a>.</p>
       <p><strong>Question for readers:</strong> What is the sneakiest shell or path-aliasing bypass you have caught an autonomous coding agent attempting in CI or local dev? Drop it in the comments so we can benchmark it against our red-team suite.</p>
 """,
         "faqs": [
@@ -302,12 +302,12 @@ assert bad.artifact_digest.startswith("sha256:")</code></pre>
       </div>
 
       <h2>Break the Invariants Yourself in the Live Sandbox</h2>
-      <p>We built an interactive browser Sandbox so you can inject real hallucinations (broken orbital perigee, thermal Tj violations, mechanical unit mismatches) and inspect the resulting Web Crypto SHA-256 receipts live at <a href="https://benni-master-os.bennialencar.workers.dev/" target="_blank" rel="noopener">https://benni-master-os.bennialencar.workers.dev/</a>.</p>
+      <p>We built an interactive browser Sandbox so you can inject real hallucinations (broken orbital perigee, thermal Tj violations, mechanical unit mismatches) and inspect the resulting Web Crypto SHA-256 receipts live at <a href="https://kernel.benni-os.net/" target="_blank" rel="noopener">https://kernel.benni-os.net/</a>.</p>
       <p><strong>Question for readers:</strong> Where have you seen an LLM-as-a-Judge approve a subtly broken diff or calculation in your own pipeline? Share the failure mode below.</p>
 """,
         "faqs": [
             ("Can deterministic verification coexist with LLM agents?", "Yes. LLMs generate hypotheses and code rapidly, while deterministic solvers act as a zero-trust admission gate before anything reaches production."),
-            ("How can teams license custom Domain Packs for internal solvers?", "Test the 8 standard packs in the live Sandbox at https://benni-master-os.bennialencar.workers.dev/ and contact bennialencar@benni-os.net for B2B pilots."),
+            ("How can teams license custom Domain Packs for internal solvers?", "Test the 8 standard packs in the live Sandbox at https://kernel.benni-os.net/ and contact bennialencar@benni-os.net for B2B pilots."),
         ],
     },
 ]

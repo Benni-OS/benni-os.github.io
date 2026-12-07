@@ -15,7 +15,7 @@ import sync_new_articles_to_devto as syndicator  # noqa: E402
 BLOG_EN_DIR = Path(r"C:\Users\T-GAMER\Documents\Projects\benni-os.github.io\blog\en")
 TEMPLATE_PATH = BLOG_EN_DIR / "claude-code-sovereign-hooks-firewall-finops-time-travel.html"
 
-SANDBOX_URL = "https://benni-master-os.bennialencar.workers.dev/"
+SANDBOX_URL = "https://kernel.benni-os.net/"
 PORTFOLIO_URL = "https://benni-os.net/portfolio/"
 GITHUB_URL = "https://github.com/Benni-OS/Benni-Master-OS"
 
@@ -87,11 +87,11 @@ ARTICLES = [
       </ol>
 
       <h2>Try the Live Sandbox or Book a B2B Pilot</h2>
-      <p>You can test the live Reality Lock invariants right now at <a href="{SANDBOX_URL}" target="_blank" rel="noopener">benni-master-os.bennialencar.workers.dev</a>, review our production systems and architecture reels at <a href="{PORTFOLIO_URL}" target="_blank" rel="noopener">benni-os.net/portfolio</a>, or contact <a href="mailto:bennialencar@gmail.com">bennialencar@gmail.com</a> for enterprise licensing and dedicated B2B integration pilots.</p>
+      <p>You can test the live Reality Lock invariants right now at <a href="{SANDBOX_URL}" target="_blank" rel="noopener">kernel.benni-os.net</a>, review our production systems and architecture reels at <a href="{PORTFOLIO_URL}" target="_blank" rel="noopener">benni-os.net/portfolio</a>, or contact <a href="mailto:bennialencar@gmail.com">bennialencar@gmail.com</a> for enterprise licensing and dedicated B2B integration pilots.</p>
 """,
         "faqs": [
             ("How is Benni Master OS v10 different from LLM-as-a-Judge tools?", "LLM-as-a-Judge burns extra cloud tokens to produce another probabilistic opinion. Benni Master OS v10 executes deterministic domain solvers and AST/policy checks on local CPU, emitting verifiable SHA-256 receipts."),
-            ("Can engineering teams test Reality Lock before licensing?", "Yes. The live interactive Sandbox at https://benni-master-os.bennialencar.workers.dev/ lets you test domain invariants directly in the browser, and teams can run a 30-second local audit on their own stack."),
+            ("Can engineering teams test Reality Lock before licensing?", "Yes. The live interactive Sandbox at https://kernel.benni-os.net/ lets you test domain invariants directly in the browser, and teams can run a 30-second local audit on their own stack."),
         ],
     },
     {
@@ -157,7 +157,7 @@ def admit_engineering_artifact(artifact, domain_pack):
     return result.emit_sha256_receipt()</code></pre>
 
       <h2>Custom Domain Packs &amp; Enterprise Deployment</h2>
-      <p>Organizations building proprietary hardware, defense, fintech, or robotics stacks can license <strong>Benni Master OS v10</strong> with custom Domain Packs tailored to internal solvers and compliance rules. Explore the live product at <a href="{SANDBOX_URL}" target="_blank" rel="noopener">benni-master-os.bennialencar.workers.dev</a>, view our deployed systems at <a href="{PORTFOLIO_URL}" target="_blank" rel="noopener">benni-os.net/portfolio</a>, or email <a href="mailto:bennialencar@gmail.com">bennialencar@gmail.com</a>.</p>
+      <p>Organizations building proprietary hardware, defense, fintech, or robotics stacks can license <strong>Benni Master OS v10</strong> with custom Domain Packs tailored to internal solvers and compliance rules. Explore the live product at <a href="{SANDBOX_URL}" target="_blank" rel="noopener">kernel.benni-os.net</a>, view our deployed systems at <a href="{PORTFOLIO_URL}" target="_blank" rel="noopener">benni-os.net/portfolio</a>, or email <a href="mailto:bennialencar@gmail.com">bennialencar@gmail.com</a>.</p>
 """,
         "faqs": [
             ("Does Benni Master OS v10 work outside software repositories?", "Yes. Its 8 verification packs cover software security, silicon RTL timing closure and Verilator lint, mechanical metrology (SI units, von Mises Factor of Safety), and Low Earth Orbit mechanics."),
@@ -219,10 +219,10 @@ def admit_engineering_artifact(artifact, domain_pack):
       </div>
 
       <h2>Start Today</h2>
-      <p>Launch the live Sandbox at <a href="{SANDBOX_URL}" target="_blank" rel="noopener">benni-master-os.bennialencar.workers.dev</a>, inspect full architecture case studies at <a href="{PORTFOLIO_URL}" target="_blank" rel="noopener">benni-os.net/portfolio</a>, or reach out directly at <a href="mailto:bennialencar@gmail.com">bennialencar@gmail.com</a> to schedule a 30-minute technical pilot review.</p>
+      <p>Launch the live Sandbox at <a href="{SANDBOX_URL}" target="_blank" rel="noopener">kernel.benni-os.net</a>, inspect full architecture case studies at <a href="{PORTFOLIO_URL}" target="_blank" rel="noopener">benni-os.net/portfolio</a>, or reach out directly at <a href="mailto:bennialencar@gmail.com">bennialencar@gmail.com</a> to schedule a 30-minute technical pilot review.</p>
 """,
         "faqs": [
-            ("How fast can a team evaluate Benni Master OS v10?", "You can test live invariants immediately in the browser Sandbox at https://benni-master-os.bennialencar.workers.dev/ and run a local audit in 30 seconds."),
+            ("How fast can a team evaluate Benni Master OS v10?", "You can test live invariants immediately in the browser Sandbox at https://kernel.benni-os.net/ and run a local audit in 30 seconds."),
             ("How do we engage for a B2B pilot or custom Enterprise Domain Pack?", "Email bennialencar@gmail.com with your target domain and CI/CD stack, or review active architectures at https://benni-os.net/portfolio/."),
         ],
     },

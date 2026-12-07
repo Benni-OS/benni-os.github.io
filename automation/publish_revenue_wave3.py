@@ -13,7 +13,7 @@ import sync_new_articles_to_devto as syndicator  # noqa: E402
 
 BLOG_EN_DIR = Path(r"C:\Users\T-GAMER\Documents\Projects\benni-os.github.io\blog\en")
 GUMROAD_URL = "https://bennie6.gumroad.com/l/monxqo"
-SANDBOX_URL = "https://benni-master-os.bennialencar.workers.dev/"
+SANDBOX_URL = "https://kernel.benni-os.net/"
 PORTFOLIO_URL = "https://benni-os.net/portfolio/"
 
 WAVE3_ARTICLES = [
@@ -108,7 +108,7 @@ WAVE3_ARTICLES = [
 """,
         "faqs": [
             ("Can Benni Master OS v10 integrate with our existing internal engineering solvers?", "Yes. Custom Domain Packs wrap your proprietary Python, C++, or Verilator solvers behind the standardized Reality Lock admission gate and SHA-256 receipt pipeline."),
-            ("How do we start a B2B pilot?", "Test the live Sandbox at https://benni-master-os.bennialencar.workers.dev/ and send your target domain and CI/CD requirements to bennialencar@benni-os.net."),
+            ("How do we start a B2B pilot?", "Test the live Sandbox at https://kernel.benni-os.net/ and send your target domain and CI/CD requirements to bennialencar@benni-os.net."),
         ],
     },
 ]

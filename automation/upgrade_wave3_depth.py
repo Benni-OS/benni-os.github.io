@@ -17,7 +17,7 @@ import sync_new_articles_to_devto as syndicator  # noqa: E402
 
 BLOG_EN_DIR = Path(r"C:\Users\T-GAMER\Documents\Projects\benni-os.github.io\blog\en")
 GUMROAD_URL = "https://bennie6.gumroad.com/l/monxqo"
-SANDBOX_URL = "https://benni-master-os.bennialencar.workers.dev/"
+SANDBOX_URL = "https://kernel.benni-os.net/"
 PORTFOLIO_URL = "https://benni-os.net/portfolio/"
 
 UPGRADES = [
@@ -135,7 +135,7 @@ def paths_overlap(path_a: str, path_b: str) -> bool:
       <ol>
         <li><strong>Per-Worker Cost Caps:</strong> Pair <code>claude-code-swarm</code> with <a href="https://github.com/Benni-OS/claude-code-finops" target="_blank" rel="noopener">claude-code-finops</a> so each <code>agent_id</code> enforces independent USD ceilings and identical-call loop detection.</li>
         <li><strong>Zero-Trust PreToolUse Rules:</strong> Drop in our <a href="https://bennie6.gumroad.com/l/monxqo" target="_blank" rel="noopener">Sovereign Policy &amp; Red-Team Pro Pack ($49)</a> across <code>.claude/settings.json</code> to block <code>.env</code> reads, <code>terraform destroy</code>, and pipe-to-shell payloads across every spawned worktree.</li>
-        <li><strong>Hands-On Team Hardening:</strong> Running multi-agent pipelines in production? Book a 48h Architecture &amp; Security Audit ($149) at <a href="mailto:bennialencar@benni-os.net">bennialencar@benni-os.net</a> or test live invariants in the <a href="https://benni-master-os.bennialencar.workers.dev/" target="_blank" rel="noopener">Benni Master OS v10 Sandbox</a>.</li>
+        <li><strong>Hands-On Team Hardening:</strong> Running multi-agent pipelines in production? Book a 48h Architecture &amp; Security Audit ($149) at <a href="mailto:bennialencar@benni-os.net">bennialencar@benni-os.net</a> or test live invariants in the <a href="https://kernel.benni-os.net/" target="_blank" rel="noopener">Benni Master OS v10 Sandbox</a>.</li>
       </ol>
 """,
         "faqs": [
@@ -243,7 +243,7 @@ flowchart TD
       </div>
 
       <h2>Deploy This Stack in Production</h2>
-      <p>Both <code>claude-code-router</code> and <code>claude-code-finops</code> are 100% MIT open source. If you want pre-built enterprise security rules alongside FinOps caps, grab the <a href="https://bennie6.gumroad.com/l/monxqo" target="_blank" rel="noopener">Sovereign Policy &amp; Red-Team Pro Pack ($49)</a>, book a 48h Security &amp; FinOps Audit ($149) at <a href="mailto:bennialencar@benni-os.net">bennialencar@benni-os.net</a>, or test live invariants in the <a href="https://benni-master-os.bennialencar.workers.dev/" target="_blank" rel="noopener">Benni Master OS v10 Sandbox</a>.</p>
+      <p>Both <code>claude-code-router</code> and <code>claude-code-finops</code> are 100% MIT open source. If you want pre-built enterprise security rules alongside FinOps caps, grab the <a href="https://bennie6.gumroad.com/l/monxqo" target="_blank" rel="noopener">Sovereign Policy &amp; Red-Team Pro Pack ($49)</a>, book a 48h Security &amp; FinOps Audit ($149) at <a href="mailto:bennialencar@benni-os.net">bennialencar@benni-os.net</a>, or test live invariants in the <a href="https://kernel.benni-os.net/" target="_blank" rel="noopener">Benni Master OS v10 Sandbox</a>.</p>
 """,
         "faqs": [
             ("Why separate soft warnings at 80% from hard blocks at 100%?", "At 80%, injecting additionalContext lets the agent wrap up its current edit cleanly and summarize state instead of crashing mid-refactor. At 100%, exit code 2 guarantees hard spend protection."),
@@ -339,12 +339,12 @@ assert bad.artifact_digest.startswith("sha256:")</code></pre>
       <p>Across 16 curated critical failure-injection benchmarks (comparing Benni Master OS v10 against unverified raw LLMs and prompt-only self-critique), Reality Lock achieves <strong>100.0% deterministic defect interception</strong> with zero LLM-as-a-Judge token overhead.</p>
 
       <h2>Test Live Invariants &amp; Engage for B2B Pilots</h2>
-      <p>You can inspect all 8 domains, inject live hallucinations, and verify real Web Crypto SHA-256 receipts directly in your browser at <a href="https://benni-master-os.bennialencar.workers.dev/" target="_blank" rel="noopener">https://benni-master-os.bennialencar.workers.dev/</a>.</p>
+      <p>You can inspect all 8 domains, inject live hallucinations, and verify real Web Crypto SHA-256 receipts directly in your browser at <a href="https://kernel.benni-os.net/" target="_blank" rel="noopener">https://kernel.benni-os.net/</a>.</p>
       <p>For engineering teams needing custom private Domain Packs (wrapping internal C++, Python, Spice, or Verilator solvers) or CI/CD Reality Lock deployment, explore our architecture portfolio at <a href="https://benni-os.net/portfolio/" target="_blank" rel="noopener">https://benni-os.net/portfolio/</a> or email <a href="mailto:bennialencar@benni-os.net">bennialencar@benni-os.net</a>.</p>
 """,
         "faqs": [
             ("Does Reality Lock replace physical hardware testing?", "No. Passing analytical and solver invariants prevents obvious mathematical, unit, and boundary defects before fabrication, but never substitutes for physical bench testing or mandatory human sign-off."),
-            ("How are custom Domain Packs licensed for enterprise teams?", "Teams can test the 8 standard packs in the live Sandbox at https://benni-master-os.bennialencar.workers.dev/ and engage via bennialencar@benni-os.net for B2B pilots wrapping proprietary internal solvers."),
+            ("How are custom Domain Packs licensed for enterprise teams?", "Teams can test the 8 standard packs in the live Sandbox at https://kernel.benni-os.net/ and engage via bennialencar@benni-os.net for B2B pilots wrapping proprietary internal solvers."),
         ],
     },
 ]
